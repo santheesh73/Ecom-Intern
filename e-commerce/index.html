@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Fieldwork offers everyday objects for the home and workspace.">
+  <title>Fieldwork · Everyday goods</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Store">
+      <a class="brand" href="/shop/">Fieldwork<span>.</span></a>
+      <div class="nav-actions">
+        <a href="#catalog">Shop</a>
+        <button id="orders" hidden>Orders</button>
+        <button id="admin" hidden>Admin</button>
+        <button id="login">Sign in</button>
+        <button class="bag" id="bag">Bag <span id="bag-count">0</span></button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Good things<br>for everyday.</h1>
+        <p>Stoneware, soft textiles, and quiet essentials for the spaces you use most.</p>
+        <a class="primary" href="#catalog">Shop the collection <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="product-image photo-1 hero-image" role="img" aria-label="Green stoneware mug on a warm sand backdrop"></div>
+    </section>
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="section-top">
+        <div><h2 id="catalog-title">Shop the collection</h2><p id="product-count" aria-live="polite"></p></div>
+        <label class="sr-only" for="sort">Sort products</label>
+        <select id="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select>
+      </div>
+      <div id="categories" class="categories" aria-label="Product categories">
+        <button data-category="" aria-pressed="true">All goods</button>
+        <button data-category="Kitchen" aria-pressed="false">Kitchen</button>
+        <button data-category="Workspace" aria-pressed="false">Workspace</button>
+        <button data-category="Living" aria-pressed="false">Living</button>
+      </div>
+      <p id="page-error" class="error" role="alert" hidden></p>
+      <div id="products" class="products"></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="/shop/">Fieldwork<span>.</span></a><span>Everyday goods for home and work</span></footer>
+  <dialog id="auth">
+    <form>
+      <div class="dialog-top"><h2 data-auth-title>Sign in</h2><button type="button" data-close class="close" aria-label="Close">×</button></div>
+      <label hidden>Name<input name="name" maxlength="60" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required maxlength="128"></label>
+      <p class="error" data-error role="alert" hidden></p>
+      <button type="submit" class="primary">Sign in</button>
+      <button type="button" class="text-button" data-auth-toggle></button>
+    </form>
+  </dialog>
+  <dialog id="cart">
+    <form>
+      <div class="dialog-top"><h2>Your bag</h2><button type="button" data-close class="close" aria-label="Close">×</button></div>
+      <div id="cart-items"></div>
+      <div id="cart-total" class="cart-total"></div>
+      <label id="address-row">Shipping address<textarea name="address" rows="3" maxlength="400" autocomplete="shipping street-address"></textarea></label>
+      <p id="checkout-note" class="quiet">Demo checkout. No payment is collected.</p>
+      <p class="error" data-error role="alert" hidden></p>
+      <button type="submit" class="primary" id="checkout">Place demo order</button>
+    </form>
+  </dialog>
+  <dialog id="order-dialog" class="wide-dialog">
+    <div class="dialog-top"><h2>Order history</h2><button type="button" data-close class="close" aria-label="Close">×</button></div>
+    <p id="order-note" class="notice" role="status" hidden></p>
+    <div id="order-list"></div>
+  </dialog>
+  <dialog id="admin-dialog" class="wide-dialog">
+    <div class="dialog-top"><h2>Store administration</h2><button type="button" data-close class="close" aria-label="Close">×</button></div>
+    <p id="admin-error" class="error" role="alert" hidden></p>
+    <div class="admin-columns">
+      <section><div class="dialog-top"><h3>Inventory</h3><button class="secondary" id="add-product">Add product</button></div><div id="admin-products"></div></section>
+      <section><h3>Orders</h3><div id="admin-orders"></div></section>
+    </div>
+  </dialog>
+  <dialog id="product-editor">
+    <form>
+      <div class="dialog-top"><h2 id="editor-title">Add product</h2><button type="button" data-close class="close" aria-label="Close">×</button></div>
+      <label>Name<input name="name" required maxlength="100"></label>
+      <label>Description<textarea name="description" required maxlength="300" rows="3"></textarea></label>
+      <div class="fields">
+        <label>Category<select name="category"><option>Kitchen</option><option>Workspace</option><option>Living</option></select></label>
+        <label>Price in USD<input name="price" type="number" min=".01" max="10000" step=".01" required></label>
+        <label>Stock<input name="stock" type="number" min="0" max="10000" required></label>
+        <label>Catalog photo<select name="image"><option value="1">Mug</option><option value="2">Notebook</option><option value="3">Candle</option><option value="4">Towel</option><option value="5">Tray</option><option value="6">Vase</option></select></label>
+      </div>
+      <p class="error" data-error role="alert" hidden></p>
+      <button type="submit" class="primary">Save product</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
